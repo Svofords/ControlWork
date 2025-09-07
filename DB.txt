@@ -1,0 +1,178 @@
+Комманды для заданий с БД
+
+CREATE DATABASE animal_shop;
+USE animal_shop;
+
+CREATE TABLE cats(
+id INT NOT NULL AUTO_INCREMENT,
+name VARCHAR(45),
+commands VARCHAR(75),
+age DATE,
+PRIMARY KEY(id));
+
+CREATE TABLE dogs(
+id INT NOT NULL AUTO_INCREMENT,
+name VARCHAR(45),
+commands VARCHAR(75),
+age DATE,
+PRIMARY KEY(id));
+
+CREATE TABLE hamsters(
+id INT NOT NULL AUTO_INCREMENT,
+name VARCHAR(45),
+commands VARCHAR(75),
+age DATE,
+PRIMARY KEY(id));
+
+CREATE TABLE horses(
+id INT NOT NULL AUTO_INCREMENT ,
+name VARCHAR(45),
+commands VARCHAR(75),
+age DATE,
+PRIMARY KEY(id));
+
+CREATE TABLE camels(
+id INT NOT NULL AUTO_INCREMENT,
+name VARCHAR(45),
+commands VARCHAR(75),
+age DATE,
+PRIMARY KEY(id));
+
+CREATE TABLE donkeys(
+id INT NOT NULL AUTO_INCREMENT,
+name VARCHAR(45),
+commands VARCHAR(75),
+age DATE,
+PRIMARY KEY(id));
+
+INSERT INTO cats(name,commands,age) VALUES
+("Alex","Лежать","2024-09-15"),
+("Kitty","Лежать","2022-05-13"),
+("Luke","Лежать","2023-07-13");
+
+INSERT INTO dogs(name,commands,age) VALUES
+("Spark","Сидеть, аппорт","2025-01-22"),
+("Bob","Сидеть, лежать","2020-03-13");
+
+INSERT INTO hamsters(name,commands,age) VALUES
+("Garry","Лежать","2024-08-21"),
+("Doodle","Перекатываться","2023-05-03");
+
+
+INSERT INTO horses(name,commands,age) VALUES
+("Murshal",Null,"2015-09-15"),
+("Ken","Бежать","2022-02-11"),
+("Karl","Лежать","2024-01-19");
+
+INSERT INTO camels(name,commands,age) VALUES
+("Matt","Вести","2019-03-01"),
+("Kate",Null,"2017-05-13");
+
+INSERT INTO donkeys(name,commands,age) VALUES
+("Pit",Null,"2018-04-23"),
+("Alex","Сидеть","2022-06-18");
+
+SELECT * FROM cats
+
+UNION
+
+SELECT * FROM dogs
+
+UNION
+
+SELECT * FROM hamsters
+
+UNION
+
+SELECT * FROM horses
+
+UNION
+
+SELECT * FROM camels
+
+UNION
+
+SELECT * FROM donkeys;
+
+CREATE TABLE ride_animals(
+id INT NOT NULL AUTO_INCREMENT,
+name VARCHAR(45),
+commands VARCHAR(75),
+age DATE,
+PRIMARY KEY(id))
+
+AS SELECT name,commands,age FROM horses
+
+UNION
+
+SELECT name,commands,age FROM donkeys;
+
+
+CREATE TABLE young_animals(
+id INT NOT NULL AUTO_INCREMENT,
+name VARCHAR(45),
+commands VARCHAR(75),
+age DATE,
+age_mounth INT,
+PRIMARY KEY(id))
+AS
+
+SELECT name,commands,age, TIMESTAMPDIFF(MONTH, age , CURDATE()) FROM cats
+WHERE TIMESTAMPDIFF(MONTH, age, CURDATE()) > 12 AND TIMESTAMPDIFF(MONTH, age, CURDATE()) < 36
+
+UNION
+
+SELECT name,commands,age, TIMESTAMPDIFF(MONTH, age , CURDATE()) FROM dogs
+WHERE TIMESTAMPDIFF(MONTH, age, CURDATE()) > 12 AND TIMESTAMPDIFF(MONTH, age, CURDATE()) < 36
+
+UNION
+
+SELECT name,commands,age, TIMESTAMPDIFF(MONTH, age , CURDATE()) FROM hamsters
+WHERE TIMESTAMPDIFF(MONTH, age, CURDATE()) > 12 AND TIMESTAMPDIFF(MONTH, age, CURDATE()) < 36
+
+UNION
+
+SELECT name,commands,age, TIMESTAMPDIFF(MONTH, age , CURDATE()) FROM horses
+WHERE TIMESTAMPDIFF(MONTH, age, CURDATE()) > 12 AND TIMESTAMPDIFF(MONTH, age, CURDATE()) < 36
+
+UNION
+
+SELECT name,commands,age, TIMESTAMPDIFF(MONTH, age , CURDATE()) FROM camels
+WHERE TIMESTAMPDIFF(MONTH, age, CURDATE()) > 12 AND TIMESTAMPDIFF(MONTH, age, CURDATE()) < 36
+
+UNION
+
+SELECT name,commands,age, TIMESTAMPDIFF(MONTH, age , CURDATE()) FROM donkeys
+WHERE TIMESTAMPDIFF(MONTH, age, CURDATE()) > 12 AND TIMESTAMPDIFF(MONTH, age, CURDATE()) < 36;
+
+CREATE TABLE animals(
+id INT NOT NULL AUTO_INCREMENT,
+id_foreign INT NOT NULL,
+name VARCHAR(45),
+commands VARCHAR(75),
+age DATE,
+PRIMARY KEY(id));
+
+INSERT INTO animals(id_foreign,name,commands,age)
+SELECT * FROM cats
+
+UNION
+
+SELECT * FROM dogs
+
+UNION
+
+SELECT * FROM hamsters
+
+
+UNION
+
+SELECT * FROM horses
+
+UNION
+
+SELECT * FROM camels
+
+UNION
+
+SELECT * FROM donkeys;

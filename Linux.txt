@@ -1,0 +1,20 @@
+Комманды для заданий по линуксу
+
+cat > домашние_животные.txt
+cat > вьючные_животные.txt
+cat домашние_животные.txt вьючные_животные.txt 
+cat домашние_животные.txt вьючные_животные.txt > Друзья_человека 
+cat Друзья_человека 
+mkdir newDir
+mv Друзья_человека ./newDir/
+cd  newDir/
+cat Друзья_человека 
+cd ..
+ls
+cd Загрузки/
+sudo dnf module enabled mysql:8.0
+sudo dpkg -i steam_latest.deb 
+sudo dnf install alien
+sudo dpkg -i steam_latest.deb 
+sudo alien -r steam_latest.deb 
+history
